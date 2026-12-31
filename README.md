@@ -1,4 +1,4 @@
-<img width="914" height="681" alt="Home and University Shortcuts" src="https://github.com/user-attachments/assets/1076066a-238e-4dfc-99da-929a4865dc16" /># 🧭 WAYFINDER – Smart Navigation System
+# 🧭 WAYFINDER – Smart Navigation System
 
 ### Human Computer Interaction (HCI) Project | Academic Year 2026
 
