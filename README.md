@@ -1,4 +1,4 @@
-# 🧭 WAYFINDER – Smart Navigation System
+<img width="914" height="681" alt="Home and University Shortcuts" src="https://github.com/user-attachments/assets/1076066a-238e-4dfc-99da-929a4865dc16" /># 🧭 WAYFINDER – Smart Navigation System
 
 ### Human Computer Interaction (HCI) Project | Academic Year 2026
 
@@ -90,38 +90,38 @@ WAYFINDER addresses this problem by providing a single desktop application that 
 
 The following flowchart represents the main working process of WAYFINDER.
 
-![WAYFINDER System Flowchart](screenshots/system_flowchart.png)
+<img width="1222" height="1287" alt="flowchart" src="https://github.com/user-attachments/assets/70ec6fd9-8b22-4449-85da-97cb24b8baaa" />
 
 ---
 
 ## 7. Application Screenshots
 
 ### 1. Welcome Screen
-![Welcome Screen](screenshots/welcome_screen.png)
+<img width="1363" height="721" alt="Welcome Screen" src="https://github.com/user-attachments/assets/cdd036d0-b76d-45c5-882f-a4ed6253717c" />
 
 ### 2. Home Dashboard
-![Home Dashboard](screenshots/dashboard.png)
+<img width="1360" height="727" alt="Home Dashboard-2" src="https://github.com/user-attachments/assets/f4c6a771-85f9-45f2-9005-ed844fb38440" />
 
 ### 3. Route Search
-![Route Search](screenshots/route_search.png)
+<img width="1354" height="729" alt="Route Search with Starting Location and Destination" src="https://github.com/user-attachments/assets/fbafc0aa-4c0c-4796-b8d3-0d4bb521b73b" />
 
 ### 4. Route Result
-![Route Result](screenshots/route_result.png)
+<img width="1364" height="725" alt="Route Result Showing Distance and Estimated Time" src="https://github.com/user-attachments/assets/11296e2e-82cb-4922-ac18-f60981f829cd" />
 
 ### 5. Interactive Map
-![Interactive Map](screenshots/interactive_map.png)
+<img width="1319" height="617" alt="Interactive Map Showing the Route" src="https://github.com/user-attachments/assets/dd227bfd-12c5-427c-aeaf-ab9dc06af99f" />
 
 ### 6. Nearby Places
-![Nearby Places](screenshots/nearby_places.png)
+<img width="1317" height="620" alt="Nearby Places Search Results" src="https://github.com/user-attachments/assets/b516b5f7-f782-43d3-875e-a45f084348c1" />
 
 ### 7. Favourite Locations
-![Favourite Locations](screenshots/favourites.png)
+<img width="475" height="460" alt="Favourite Locations Screen" src="https://github.com/user-attachments/assets/9758a13c-07f8-42ef-af3e-22e667a59bb9" />
 
 ### 8. Search History
-![Search History](screenshots/search_history.png)
+<img width="595" height="528" alt="Search History Screen" src="https://github.com/user-attachments/assets/5dad023e-712b-4761-b9f5-f7dfc7a24f3a" />
 
 ### 9. Home and University Shortcuts
-![Quick Destinations](screenshots/quick_destinations.png)
+<img width="914" height="681" alt="Home and University Shortcuts" src="https://github.com/user-attachments/assets/efa9095a-52fc-4d34-aa1c-fb3ffb811c4e" />
 
 ---
 
