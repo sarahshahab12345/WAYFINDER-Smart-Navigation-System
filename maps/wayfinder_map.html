@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_2c4e3b6bad97a0fa13d6979844b71e19 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_2c4e3b6bad97a0fa13d6979844b71e19" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_2c4e3b6bad97a0fa13d6979844b71e19 = L.map(
+                "map_2c4e3b6bad97a0fa13d6979844b71e19",
+                {
+                    center: [31.590340949999998, 74.3094188],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 14,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+
+            
+
+        
+    
+            var tile_layer_b2b48db7becc439d1eb3ccf14267b6af = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u00a9 Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_b2b48db7becc439d1eb3ccf14267b6af.addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var marker_c3aed80169d68325c33d851fac8d2933 = L.marker(
+                [31.588126, 74.3093528],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_bebaed59e974231c18412f0acb11a73b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "play",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_41b2b13a91892052fd8a69d6209caf06 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_79710a3df137aae99a757bc566cf6de1 = $(`<div id="html_79710a3df137aae99a757bc566cf6de1" style="width: 100.0%; height: 100.0%;">Starting Location</div>`)[0];
+            
+                popup_41b2b13a91892052fd8a69d6209caf06.setContent(html_79710a3df137aae99a757bc566cf6de1);
+            
+        
+        
+        
+
+        marker_c3aed80169d68325c33d851fac8d2933.bindPopup(popup_41b2b13a91892052fd8a69d6209caf06)
+        ;
+
+        
+        
+        
+    
+    
+            marker_c3aed80169d68325c33d851fac8d2933.bindTooltip(
+                `<div>
+                     Start
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c3aed80169d68325c33d851fac8d2933.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c3aed80169d68325c33d851fac8d2933.setIcon(icon_bebaed59e974231c18412f0acb11a73b);
+            
+    
+            var marker_d53f6fed44caf8dcab61424eb98abb03 = L.marker(
+                [31.5925559, 74.3094848],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_6bb902f8c9dae2cfbb914d5d683ea4cc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_285d9f98059f70abcc283fb51a7c29d4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_03c86a849d389a7836355cab7f0db97c = $(`<div id="html_03c86a849d389a7836355cab7f0db97c" style="width: 100.0%; height: 100.0%;">Destination</div>`)[0];
+            
+                popup_285d9f98059f70abcc283fb51a7c29d4.setContent(html_03c86a849d389a7836355cab7f0db97c);
+            
+        
+        
+        
+
+        marker_d53f6fed44caf8dcab61424eb98abb03.bindPopup(popup_285d9f98059f70abcc283fb51a7c29d4)
+        ;
+
+        
+        
+        
+    
+    
+            marker_d53f6fed44caf8dcab61424eb98abb03.bindTooltip(
+                `<div>
+                     Destination
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d53f6fed44caf8dcab61424eb98abb03.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d53f6fed44caf8dcab61424eb98abb03.setIcon(icon_6bb902f8c9dae2cfbb914d5d683ea4cc);
+            
+    
+            var poly_line_4ddb0462ff17626b3b5889d8f0100165 = L.polyline(
+                [[31.58777, 74.309097], [31.587321, 74.309209], [31.587259, 74.309216], [31.587228, 74.309205], [31.587204, 74.309163], [31.587166, 74.309013], [31.587097, 74.30903], [31.586991, 74.309338], [31.586876, 74.309679], [31.58675, 74.310051], [31.586717, 74.310395], [31.586712, 74.310444], [31.586695, 74.310623], [31.58664, 74.311208], [31.586614, 74.311493], [31.586591, 74.311741], [31.586562, 74.312057], [31.58654, 74.312303], [31.586435, 74.312994], [31.586411, 74.31313], [31.586359, 74.313432], [31.586282, 74.313873], [31.586246, 74.314079], [31.586117, 74.314851], [31.586023, 74.31543], [31.586018, 74.315471], [31.585957, 74.316053], [31.585944, 74.316212], [31.585925, 74.31659], [31.586946, 74.316963], [31.587073, 74.317012], [31.587267, 74.317087], [31.58745, 74.317158], [31.587958, 74.317353], [31.588733, 74.317677], [31.588854, 74.317723], [31.589058, 74.317761], [31.5892, 74.317758], [31.589365, 74.317655], [31.589531, 74.317553], [31.589763, 74.317393], [31.589925, 74.317256], [31.590046, 74.317153], [31.590246, 74.316929], [31.590451, 74.31672], [31.590477, 74.316561], [31.59058, 74.316354], [31.590618, 74.316281], [31.590821, 74.315816], [31.59086, 74.315682], [31.590878, 74.315485], [31.590872, 74.31498], [31.590848, 74.314411], [31.590844, 74.313832], [31.590825, 74.31298], [31.590805, 74.312761], [31.590739, 74.312619], [31.590521, 74.312346], [31.590472, 74.312289], [31.59047, 74.312064], [31.59047, 74.311993], [31.590481, 74.31187], [31.590473, 74.311817], [31.590443, 74.311751], [31.590388, 74.311677], [31.590338, 74.31162], [31.590304, 74.311583], [31.590252, 74.311521], [31.590206, 74.311455], [31.589999, 74.311013], [31.589909, 74.310775], [31.589836, 74.310582], [31.589753, 74.310203], [31.589743, 74.309742], [31.589734, 74.309624], [31.589709, 74.309509], [31.589668, 74.309381], [31.589582, 74.309211], [31.589535, 74.309124], [31.589523, 74.309095], [31.589506, 74.309018], [31.589503, 74.308842], [31.589524, 74.308692], [31.58955, 74.308625], [31.58958, 74.308576], [31.58963, 74.308545], [31.589685, 74.308532], [31.589808, 74.308548], [31.589888, 74.308564], [31.589945, 74.308561], [31.590001, 74.308558], [31.590058, 74.308538], [31.590104, 74.30849], [31.590138, 74.308422], [31.590147, 74.308346], [31.590142, 74.308257], [31.590127, 74.308129], [31.590125, 74.308017], [31.590132, 74.307903], [31.590161, 74.307825], [31.590206, 74.307782], [31.590294, 74.307726], [31.590373, 74.307687], [31.590523, 74.307651], [31.590638, 74.307604], [31.590709, 74.30754], [31.590792, 74.307415], [31.590879, 74.307202], [31.590973, 74.307054], [31.591008, 74.307], [31.591119, 74.306958], [31.591251, 74.306938], [31.591385, 74.306949], [31.591492, 74.307021], [31.591838, 74.30738], [31.592643, 74.308269], [31.59268, 74.308304], [31.593082, 74.308812], [31.593154, 74.308917]],
+                {
+  "stroke": true,
+  "color": "#3478F6",
+  "weight": 6,
+  "opacity": 0.9,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3478F6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            poly_line_4ddb0462ff17626b3b5889d8f0100165.bindTooltip(
+                `<div>
+                     Suggested Route
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_469e0aae7305194ea271be6022f046b6 = L.marker(
+                [31.5618699, 74.3021605],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_d4098796e4e36791ab6bee05bf0eb425 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b6e1c257eaadeea2a55df9cd90e2396e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_b9c6250cf331bb996ad2118083903544 = $(`<div id="html_b9c6250cf331bb996ad2118083903544" style="width: 100.0%; height: 100.0%;"><b>غني روغتون</b><br>Address not available</div>`)[0];
+            
+                popup_b6e1c257eaadeea2a55df9cd90e2396e.setContent(html_b9c6250cf331bb996ad2118083903544);
+            
+        
+        
+        
+
+        marker_469e0aae7305194ea271be6022f046b6.bindPopup(popup_b6e1c257eaadeea2a55df9cd90e2396e)
+        ;
+
+        
+        
+        
+    
+    
+            marker_469e0aae7305194ea271be6022f046b6.bindTooltip(
+                `<div>
+                     غني روغتون
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_469e0aae7305194ea271be6022f046b6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_469e0aae7305194ea271be6022f046b6.setIcon(icon_d4098796e4e36791ab6bee05bf0eb425);
+            
+    
+            var marker_1dc7ed3c3567b2cf8a5238e8ba6dcaf5 = L.marker(
+                [31.5963249, 74.3003191],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_5ff73512a3cdeb3e79ed7b6add0ac53c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0dbd04e580aea25ebd8c7fbe234f77e2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_7f59d0a3e04d043b81db041024e6b39e = $(`<div id="html_7f59d0a3e04d043b81db041024e6b39e" style="width: 100.0%; height: 100.0%;"><b>Alle Fatima Hospital</b><br>Address not available</div>`)[0];
+            
+                popup_0dbd04e580aea25ebd8c7fbe234f77e2.setContent(html_7f59d0a3e04d043b81db041024e6b39e);
+            
+        
+        
+        
+
+        marker_1dc7ed3c3567b2cf8a5238e8ba6dcaf5.bindPopup(popup_0dbd04e580aea25ebd8c7fbe234f77e2)
+        ;
+
+        
+        
+        
+    
+    
+            marker_1dc7ed3c3567b2cf8a5238e8ba6dcaf5.bindTooltip(
+                `<div>
+                     Alle Fatima Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_1dc7ed3c3567b2cf8a5238e8ba6dcaf5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1dc7ed3c3567b2cf8a5238e8ba6dcaf5.setIcon(icon_5ff73512a3cdeb3e79ed7b6add0ac53c);
+            
+    
+            var marker_fa6d9e2a273f15244337ab9e24a302b7 = L.marker(
+                [31.5875447, 74.3058519],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_dc5974e41e46f6c90c6e217822c6baa5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f583540e41c5d3b2d990fadaf2b03612 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_90205794073c8617e874610932750846 = $(`<div id="html_90205794073c8617e874610932750846" style="width: 100.0%; height: 100.0%;"><b>Zakariya Hospital</b><br>Address not available</div>`)[0];
+            
+                popup_f583540e41c5d3b2d990fadaf2b03612.setContent(html_90205794073c8617e874610932750846);
+            
+        
+        
+        
+
+        marker_fa6d9e2a273f15244337ab9e24a302b7.bindPopup(popup_f583540e41c5d3b2d990fadaf2b03612)
+        ;
+
+        
+        
+        
+    
+    
+            marker_fa6d9e2a273f15244337ab9e24a302b7.bindTooltip(
+                `<div>
+                     Zakariya Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_fa6d9e2a273f15244337ab9e24a302b7.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_fa6d9e2a273f15244337ab9e24a302b7.setIcon(icon_dc5974e41e46f6c90c6e217822c6baa5);
+            
+    
+            var marker_fb9abf89d51bac1a1385dd0121791e91 = L.marker(
+                [31.5978128, 74.3105061],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_5b1e0836affc4d2f9b7560cdae00c97d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_09d4fbd444160acae84d7496412e0d6e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_7d6d8f62ee4f61648a81f232d1cdaeb7 = $(`<div id="html_7d6d8f62ee4f61648a81f232d1cdaeb7" style="width: 100.0%; height: 100.0%;"><b>Dr.A.Q Khan Hospital</b><br>Address not available</div>`)[0];
+            
+                popup_09d4fbd444160acae84d7496412e0d6e.setContent(html_7d6d8f62ee4f61648a81f232d1cdaeb7);
+            
+        
+        
+        
+
+        marker_fb9abf89d51bac1a1385dd0121791e91.bindPopup(popup_09d4fbd444160acae84d7496412e0d6e)
+        ;
+
+        
+        
+        
+    
+    
+            marker_fb9abf89d51bac1a1385dd0121791e91.bindTooltip(
+                `<div>
+                     Dr.A.Q Khan Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_fb9abf89d51bac1a1385dd0121791e91.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_fb9abf89d51bac1a1385dd0121791e91.setIcon(icon_5b1e0836affc4d2f9b7560cdae00c97d);
+            
+    
+            var marker_c15be74e35d4993c2e3fcfb83585967f = L.marker(
+                [31.5807937, 74.2997071],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_e2811b200c17b4ccfdb6a551641100d2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_87c3ab4fd071466fc75ea646a8b231b9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_8beccc17224b94a84b9a8f04253622eb = $(`<div id="html_8beccc17224b94a84b9a8f04253622eb" style="width: 100.0%; height: 100.0%;"><b>TB Hospital</b><br>Address not available</div>`)[0];
+            
+                popup_87c3ab4fd071466fc75ea646a8b231b9.setContent(html_8beccc17224b94a84b9a8f04253622eb);
+            
+        
+        
+        
+
+        marker_c15be74e35d4993c2e3fcfb83585967f.bindPopup(popup_87c3ab4fd071466fc75ea646a8b231b9)
+        ;
+
+        
+        
+        
+    
+    
+            marker_c15be74e35d4993c2e3fcfb83585967f.bindTooltip(
+                `<div>
+                     TB Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c15be74e35d4993c2e3fcfb83585967f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c15be74e35d4993c2e3fcfb83585967f.setIcon(icon_e2811b200c17b4ccfdb6a551641100d2);
+            
+    
+            var marker_2534d5711df47ec86f4b290bc5b21b45 = L.marker(
+                [31.5855462, 74.3378224],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_e97fc05c1a0bb73132fe85c8044d7905 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2b8e1a32005bb9332aae2381de23d9b7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_434e699343020dc890af3921e9f8e09d = $(`<div id="html_434e699343020dc890af3921e9f8e09d" style="width: 100.0%; height: 100.0%;"><b>Hameed Latif Hospital Misri Shah Branch</b><br>Address not available</div>`)[0];
+            
+                popup_2b8e1a32005bb9332aae2381de23d9b7.setContent(html_434e699343020dc890af3921e9f8e09d);
+            
+        
+        
+        
+
+        marker_2534d5711df47ec86f4b290bc5b21b45.bindPopup(popup_2b8e1a32005bb9332aae2381de23d9b7)
+        ;
+
+        
+        
+        
+    
+    
+            marker_2534d5711df47ec86f4b290bc5b21b45.bindTooltip(
+                `<div>
+                     Hameed Latif Hospital Misri Shah Branch
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_2534d5711df47ec86f4b290bc5b21b45.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2534d5711df47ec86f4b290bc5b21b45.setIcon(icon_e97fc05c1a0bb73132fe85c8044d7905);
+            
+    
+            var marker_83fc16cc0d385d8ba600e8de481582ee = L.marker(
+                [31.5854742, 74.3361973],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_381009e99c08e7b455f74e610a444c6e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ca4154a81f355a7f4131dd41fccf006f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_30195cfd488cfb131de3969bddd68978 = $(`<div id="html_30195cfd488cfb131de3969bddd68978" style="width: 100.0%; height: 100.0%;"><b>Tariq Hospital</b><br>Address not available</div>`)[0];
+            
+                popup_ca4154a81f355a7f4131dd41fccf006f.setContent(html_30195cfd488cfb131de3969bddd68978);
+            
+        
+        
+        
+
+        marker_83fc16cc0d385d8ba600e8de481582ee.bindPopup(popup_ca4154a81f355a7f4131dd41fccf006f)
+        ;
+
+        
+        
+        
+    
+    
+            marker_83fc16cc0d385d8ba600e8de481582ee.bindTooltip(
+                `<div>
+                     Tariq Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_83fc16cc0d385d8ba600e8de481582ee.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_83fc16cc0d385d8ba600e8de481582ee.setIcon(icon_381009e99c08e7b455f74e610a444c6e);
+            
+    
+            var marker_5fb63d781963d4bb1902518342a85049 = L.marker(
+                [31.5869836, 74.3370342],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_bca231083fb7b87e8d3c6c6e65dc2059 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5ef902f339207674c93ea81fab840654 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_1ea0231b5b9218c18289c849718f1e5a = $(`<div id="html_1ea0231b5b9218c18289c849718f1e5a" style="width: 100.0%; height: 100.0%;"><b>قومی ہسپتال اور میڈیکل سینٹر</b><br>Address not available</div>`)[0];
+            
+                popup_5ef902f339207674c93ea81fab840654.setContent(html_1ea0231b5b9218c18289c849718f1e5a);
+            
+        
+        
+        
+
+        marker_5fb63d781963d4bb1902518342a85049.bindPopup(popup_5ef902f339207674c93ea81fab840654)
+        ;
+
+        
+        
+        
+    
+    
+            marker_5fb63d781963d4bb1902518342a85049.bindTooltip(
+                `<div>
+                     قومی ہسپتال اور میڈیکل سینٹر
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_5fb63d781963d4bb1902518342a85049.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5fb63d781963d4bb1902518342a85049.setIcon(icon_bca231083fb7b87e8d3c6c6e65dc2059);
+            
+    
+            var marker_9d5954015a469c11e382002602f85955 = L.marker(
+                [31.5845909, 74.3269866],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_03ce640a8517164a82a7b631d7f6c6bd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f16ba64fd3b67effa6d1c6c5dd05be24 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_d4dcf67eec40b5b2e137f7049222cfb8 = $(`<div id="html_d4dcf67eec40b5b2e137f7049222cfb8" style="width: 100.0%; height: 100.0%;"><b>Mian Muhammad Nawaz Sharif Hospital</b><br>Address not available</div>`)[0];
+            
+                popup_f16ba64fd3b67effa6d1c6c5dd05be24.setContent(html_d4dcf67eec40b5b2e137f7049222cfb8);
+            
+        
+        
+        
+
+        marker_9d5954015a469c11e382002602f85955.bindPopup(popup_f16ba64fd3b67effa6d1c6c5dd05be24)
+        ;
+
+        
+        
+        
+    
+    
+            marker_9d5954015a469c11e382002602f85955.bindTooltip(
+                `<div>
+                     Mian Muhammad Nawaz Sharif Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_9d5954015a469c11e382002602f85955.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9d5954015a469c11e382002602f85955.setIcon(icon_03ce640a8517164a82a7b631d7f6c6bd);
+            
+    
+            var marker_15e1cc84851e3a8ba019ac175512bd57 = L.marker(
+                [31.5710909, 74.2981105],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_379d5a74bb02ac447c8bb966ed6c5b46 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b024572a078838672d1229d7203cacc4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_bb3ec882cd0e8a1ddc1a46e11588f445 = $(`<div id="html_bb3ec882cd0e8a1ddc1a46e11588f445" style="width: 100.0%; height: 100.0%;"><b>Muhammadi Hospital</b><br>Address not available</div>`)[0];
+            
+                popup_b024572a078838672d1229d7203cacc4.setContent(html_bb3ec882cd0e8a1ddc1a46e11588f445);
+            
+        
+        
+        
+
+        marker_15e1cc84851e3a8ba019ac175512bd57.bindPopup(popup_b024572a078838672d1229d7203cacc4)
+        ;
+
+        
+        
+        
+    
+    
+            marker_15e1cc84851e3a8ba019ac175512bd57.bindTooltip(
+                `<div>
+                     Muhammadi Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_15e1cc84851e3a8ba019ac175512bd57.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_15e1cc84851e3a8ba019ac175512bd57.setIcon(icon_379d5a74bb02ac447c8bb966ed6c5b46);
+            
+    
+            var marker_8d68dffdebafa94b58282363cc02d73f = L.marker(
+                [31.5619056, 74.3028718],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_d8bb8936e6c68cd93a618b6df2086e12 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b44afea6cd501e3e9333c66602b25383 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_aaaf70151b3cca8318d9680d304a18a3 = $(`<div id="html_aaaf70151b3cca8318d9680d304a18a3" style="width: 100.0%; height: 100.0%;"><b>Rahim Hospital</b><br>Address not available</div>`)[0];
+            
+                popup_b44afea6cd501e3e9333c66602b25383.setContent(html_aaaf70151b3cca8318d9680d304a18a3);
+            
+        
+        
+        
+
+        marker_8d68dffdebafa94b58282363cc02d73f.bindPopup(popup_b44afea6cd501e3e9333c66602b25383)
+        ;
+
+        
+        
+        
+    
+    
+            marker_8d68dffdebafa94b58282363cc02d73f.bindTooltip(
+                `<div>
+                     Rahim Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8d68dffdebafa94b58282363cc02d73f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8d68dffdebafa94b58282363cc02d73f.setIcon(icon_d8bb8936e6c68cd93a618b6df2086e12);
+            
+    
+            var marker_543a489e2c580de1991c7028129a36ab = L.marker(
+                [31.566729, 74.2909238],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_889300f41585fae9fbe0371c33cb4563 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7791d792a2dc86a494f3418ec767fb8e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_e9b2727be5c4b14ea3f202c13e044813 = $(`<div id="html_e9b2727be5c4b14ea3f202c13e044813" style="width: 100.0%; height: 100.0%;"><b>Faran Hospital</b><br>Address not available</div>`)[0];
+            
+                popup_7791d792a2dc86a494f3418ec767fb8e.setContent(html_e9b2727be5c4b14ea3f202c13e044813);
+            
+        
+        
+        
+
+        marker_543a489e2c580de1991c7028129a36ab.bindPopup(popup_7791d792a2dc86a494f3418ec767fb8e)
+        ;
+
+        
+        
+        
+    
+    
+            marker_543a489e2c580de1991c7028129a36ab.bindTooltip(
+                `<div>
+                     Faran Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_543a489e2c580de1991c7028129a36ab.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_543a489e2c580de1991c7028129a36ab.setIcon(icon_889300f41585fae9fbe0371c33cb4563);
+            
+    
+            var marker_0e23a857a27eee145efb918e16aac670 = L.marker(
+                [31.589899, 74.3287333],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_f06b95a0be5f2905528012b08abb8f8c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_83c7bfc4c77ca8b00c549319f87b5bf6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_8bcb4ef4700e535492ce7be29593b0e9 = $(`<div id="html_8bcb4ef4700e535492ce7be29593b0e9" style="width: 100.0%; height: 100.0%;"><b>Rabia Welfare Hospital</b><br>Address not available</div>`)[0];
+            
+                popup_83c7bfc4c77ca8b00c549319f87b5bf6.setContent(html_8bcb4ef4700e535492ce7be29593b0e9);
+            
+        
+        
+        
+
+        marker_0e23a857a27eee145efb918e16aac670.bindPopup(popup_83c7bfc4c77ca8b00c549319f87b5bf6)
+        ;
+
+        
+        
+        
+    
+    
+            marker_0e23a857a27eee145efb918e16aac670.bindTooltip(
+                `<div>
+                     Rabia Welfare Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0e23a857a27eee145efb918e16aac670.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0e23a857a27eee145efb918e16aac670.setIcon(icon_f06b95a0be5f2905528012b08abb8f8c);
+            
+    
+            var marker_50e0d154ea9c26a47f7064e32cb8ad95 = L.marker(
+                [31.5788726, 74.3140407],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_adb28a03cd3e8c9f272e8f68853f0eee = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_799b4a0acbf735aa9feb3ba2c1d861cb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_d3eb2a337d863718a7bbaafe45c7256d = $(`<div id="html_d3eb2a337d863718a7bbaafe45c7256d" style="width: 100.0%; height: 100.0%;"><b>Malik Jalal Din Hospital</b><br>Address not available</div>`)[0];
+            
+                popup_799b4a0acbf735aa9feb3ba2c1d861cb.setContent(html_d3eb2a337d863718a7bbaafe45c7256d);
+            
+        
+        
+        
+
+        marker_50e0d154ea9c26a47f7064e32cb8ad95.bindPopup(popup_799b4a0acbf735aa9feb3ba2c1d861cb)
+        ;
+
+        
+        
+        
+    
+    
+            marker_50e0d154ea9c26a47f7064e32cb8ad95.bindTooltip(
+                `<div>
+                     Malik Jalal Din Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_50e0d154ea9c26a47f7064e32cb8ad95.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_50e0d154ea9c26a47f7064e32cb8ad95.setIcon(icon_adb28a03cd3e8c9f272e8f68853f0eee);
+            
+    
+            var marker_0c52396336aa3941fc0591babf18c07f = L.marker(
+                [31.5711365, 74.3153924],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_e40f663f52a9880150fd55a0d839208e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_df82675407e58b4be8debad3ccfec451 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_9f9ef65b3c05807da7b84b64291c6801 = $(`<div id="html_9f9ef65b3c05807da7b84b64291c6801" style="width: 100.0%; height: 100.0%;"><b>مایو روغتون</b><br>Address not available</div>`)[0];
+            
+                popup_df82675407e58b4be8debad3ccfec451.setContent(html_9f9ef65b3c05807da7b84b64291c6801);
+            
+        
+        
+        
+
+        marker_0c52396336aa3941fc0591babf18c07f.bindPopup(popup_df82675407e58b4be8debad3ccfec451)
+        ;
+
+        
+        
+        
+    
+    
+            marker_0c52396336aa3941fc0591babf18c07f.bindTooltip(
+                `<div>
+                     مایو روغتون
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0c52396336aa3941fc0591babf18c07f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0c52396336aa3941fc0591babf18c07f.setIcon(icon_e40f663f52a9880150fd55a0d839208e);
+            
+    
+            var marker_df7491ec43b7a8779d1a2c3f19b06633 = L.marker(
+                [31.5883484, 74.3077017],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_5499f6dc8c8ed3d4756f26fa1b00f6de = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2c17cc9a7e7f0f98bccc0e71d233a895 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_c85cdfafb635b134e234f03b6db9d92f = $(`<div id="html_c85cdfafb635b134e234f03b6db9d92f" style="width: 100.0%; height: 100.0%;"><b>Unnamed Place</b><br>Address not available</div>`)[0];
+            
+                popup_2c17cc9a7e7f0f98bccc0e71d233a895.setContent(html_c85cdfafb635b134e234f03b6db9d92f);
+            
+        
+        
+        
+
+        marker_df7491ec43b7a8779d1a2c3f19b06633.bindPopup(popup_2c17cc9a7e7f0f98bccc0e71d233a895)
+        ;
+
+        
+        
+        
+    
+    
+            marker_df7491ec43b7a8779d1a2c3f19b06633.bindTooltip(
+                `<div>
+                     Unnamed Place
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_df7491ec43b7a8779d1a2c3f19b06633.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_df7491ec43b7a8779d1a2c3f19b06633.setIcon(icon_5499f6dc8c8ed3d4756f26fa1b00f6de);
+            
+    
+            var marker_c0689157665fe23d4c8307ba4f55ca32 = L.marker(
+                [31.5866783, 74.3081557],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_9b15fcaf1d859df906099fd28a5422ae = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e0a19c7b856042c78cbcb4bcbfd9c0f2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_ceef4f06f57cc9e2b29fc6135e3649f4 = $(`<div id="html_ceef4f06f57cc9e2b29fc6135e3649f4" style="width: 100.0%; height: 100.0%;"><b>Punjab Dental Hospital</b><br>Address not available</div>`)[0];
+            
+                popup_e0a19c7b856042c78cbcb4bcbfd9c0f2.setContent(html_ceef4f06f57cc9e2b29fc6135e3649f4);
+            
+        
+        
+        
+
+        marker_c0689157665fe23d4c8307ba4f55ca32.bindPopup(popup_e0a19c7b856042c78cbcb4bcbfd9c0f2)
+        ;
+
+        
+        
+        
+    
+    
+            marker_c0689157665fe23d4c8307ba4f55ca32.bindTooltip(
+                `<div>
+                     Punjab Dental Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c0689157665fe23d4c8307ba4f55ca32.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c0689157665fe23d4c8307ba4f55ca32.setIcon(icon_9b15fcaf1d859df906099fd28a5422ae);
+            
+    
+            var marker_58dc4d1851beb4c5c9e0303a6bac940b = L.marker(
+                [31.5737936, 74.3154919],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_a3b14632314c6477e6c292cd5d2e973e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8072213ce820ea5a18cac824ffce8c01 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_59f94e32151663a11f579c958e828e87 = $(`<div id="html_59f94e32151663a11f579c958e828e87" style="width: 100.0%; height: 100.0%;"><b>Lady Aitchison Hospital</b><br>Address not available</div>`)[0];
+            
+                popup_8072213ce820ea5a18cac824ffce8c01.setContent(html_59f94e32151663a11f579c958e828e87);
+            
+        
+        
+        
+
+        marker_58dc4d1851beb4c5c9e0303a6bac940b.bindPopup(popup_8072213ce820ea5a18cac824ffce8c01)
+        ;
+
+        
+        
+        
+    
+    
+            marker_58dc4d1851beb4c5c9e0303a6bac940b.bindTooltip(
+                `<div>
+                     Lady Aitchison Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_58dc4d1851beb4c5c9e0303a6bac940b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_58dc4d1851beb4c5c9e0303a6bac940b.setIcon(icon_a3b14632314c6477e6c292cd5d2e973e);
+            
+    
+            var marker_9dce3febaf2b497639a79edc73dec564 = L.marker(
+                [31.5845723, 74.3272312],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_532769e2b599eb9716d99e3e3385e528 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_864b7943952aab591e8de11ab3140988 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_61ed856149b49509e4fcef2c755bdede = $(`<div id="html_61ed856149b49509e4fcef2c755bdede" style="width: 100.0%; height: 100.0%;"><b>Unnamed Place</b><br>Address not available</div>`)[0];
+            
+                popup_864b7943952aab591e8de11ab3140988.setContent(html_61ed856149b49509e4fcef2c755bdede);
+            
+        
+        
+        
+
+        marker_9dce3febaf2b497639a79edc73dec564.bindPopup(popup_864b7943952aab591e8de11ab3140988)
+        ;
+
+        
+        
+        
+    
+    
+            marker_9dce3febaf2b497639a79edc73dec564.bindTooltip(
+                `<div>
+                     Unnamed Place
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_9dce3febaf2b497639a79edc73dec564.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9dce3febaf2b497639a79edc73dec564.setIcon(icon_532769e2b599eb9716d99e3e3385e528);
+            
+    
+            var marker_67f59204806d0a14b199c2c65036a65b = L.marker(
+                [31.5780358, 74.3018245],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_d3a73ccfb20dd6a4298f9271bfbb604c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_176d34e3e44059fbce660a7f2ee7bb49 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_0e39cf47d8df8e1351e0985a35e273c5 = $(`<div id="html_0e39cf47d8df8e1351e0985a35e273c5" style="width: 100.0%; height: 100.0%;"><b>داتا دربار ہسپتال</b><br>Address not available</div>`)[0];
+            
+                popup_176d34e3e44059fbce660a7f2ee7bb49.setContent(html_0e39cf47d8df8e1351e0985a35e273c5);
+            
+        
+        
+        
+
+        marker_67f59204806d0a14b199c2c65036a65b.bindPopup(popup_176d34e3e44059fbce660a7f2ee7bb49)
+        ;
+
+        
+        
+        
+    
+    
+            marker_67f59204806d0a14b199c2c65036a65b.bindTooltip(
+                `<div>
+                     داتا دربار ہسپتال
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_67f59204806d0a14b199c2c65036a65b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_67f59204806d0a14b199c2c65036a65b.setIcon(icon_d3a73ccfb20dd6a4298f9271bfbb604c);
+            
+    
+            var marker_42a5c07c3afb50dd4a7ba5d3d6088294 = L.marker(
+                [31.5807071, 74.2997576],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_b56f26f86d19f4dff7972b0de7377fd2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3397bfe2a4a89dbee163137c62dfc91a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_65cda8c6ee8607f35ac0cd06ea860fd2 = $(`<div id="html_65cda8c6ee8607f35ac0cd06ea860fd2" style="width: 100.0%; height: 100.0%;"><b>Infectious Diseases Hospital</b><br>Address not available</div>`)[0];
+            
+                popup_3397bfe2a4a89dbee163137c62dfc91a.setContent(html_65cda8c6ee8607f35ac0cd06ea860fd2);
+            
+        
+        
+        
+
+        marker_42a5c07c3afb50dd4a7ba5d3d6088294.bindPopup(popup_3397bfe2a4a89dbee163137c62dfc91a)
+        ;
+
+        
+        
+        
+    
+    
+            marker_42a5c07c3afb50dd4a7ba5d3d6088294.bindTooltip(
+                `<div>
+                     Infectious Diseases Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_42a5c07c3afb50dd4a7ba5d3d6088294.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_42a5c07c3afb50dd4a7ba5d3d6088294.setIcon(icon_b56f26f86d19f4dff7972b0de7377fd2);
+            
+    
+            var marker_cb16de816f3f9fea2be9f7920101c4a1 = L.marker(
+                [31.5846139, 74.3136377],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_28ac0b16edb497c8a2da3280a7030ca3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ba9579714e9842857dd3af507859c724 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_cba8ff69697e40648a61fb71ce739034 = $(`<div id="html_cba8ff69697e40648a61fb71ce739034" style="width: 100.0%; height: 100.0%;"><b>سید مٹھا ہسپتال</b><br>Address not available</div>`)[0];
+            
+                popup_ba9579714e9842857dd3af507859c724.setContent(html_cba8ff69697e40648a61fb71ce739034);
+            
+        
+        
+        
+
+        marker_cb16de816f3f9fea2be9f7920101c4a1.bindPopup(popup_ba9579714e9842857dd3af507859c724)
+        ;
+
+        
+        
+        
+    
+    
+            marker_cb16de816f3f9fea2be9f7920101c4a1.bindTooltip(
+                `<div>
+                     سید مٹھا ہسپتال
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_cb16de816f3f9fea2be9f7920101c4a1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cb16de816f3f9fea2be9f7920101c4a1.setIcon(icon_28ac0b16edb497c8a2da3280a7030ca3);
+            
+    
+            var marker_425089933d4593132acbaf10dab5bda2 = L.marker(
+                [31.5738554, 74.3296375],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_882c1d80697aca2b9b477e61ad86976f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e158f977b3cbc9718d0c549d00f67ce7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_9b6debaafbfd846891295c073361a50e = $(`<div id="html_9b6debaafbfd846891295c073361a50e" style="width: 100.0%; height: 100.0%;"><b>Government Nawaz Sharif Hospital</b><br>Address not available</div>`)[0];
+            
+                popup_e158f977b3cbc9718d0c549d00f67ce7.setContent(html_9b6debaafbfd846891295c073361a50e);
+            
+        
+        
+        
+
+        marker_425089933d4593132acbaf10dab5bda2.bindPopup(popup_e158f977b3cbc9718d0c549d00f67ce7)
+        ;
+
+        
+        
+        
+    
+    
+            marker_425089933d4593132acbaf10dab5bda2.bindTooltip(
+                `<div>
+                     Government Nawaz Sharif Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_425089933d4593132acbaf10dab5bda2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_425089933d4593132acbaf10dab5bda2.setIcon(icon_882c1d80697aca2b9b477e61ad86976f);
+            
+    
+            var marker_2d9b521b333c1674ba73c8e554254d37 = L.marker(
+                [31.5763466, 74.2876514],
+                {
+}
+            ).addTo(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+    
+            var icon_53f7636047c0e869d29fca1512a9578d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e8a4dacb1ad6cce4bfd6947300d7b738 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_f2d8b5c773fbbb77b43d53887bf14c5b = $(`<div id="html_f2d8b5c773fbbb77b43d53887bf14c5b" style="width: 100.0%; height: 100.0%;"><b>Mian Munshi Hospital Lahore</b><br>Address not available</div>`)[0];
+            
+                popup_e8a4dacb1ad6cce4bfd6947300d7b738.setContent(html_f2d8b5c773fbbb77b43d53887bf14c5b);
+            
+        
+        
+        
+
+        marker_2d9b521b333c1674ba73c8e554254d37.bindPopup(popup_e8a4dacb1ad6cce4bfd6947300d7b738)
+        ;
+
+        
+        
+        
+    
+    
+            marker_2d9b521b333c1674ba73c8e554254d37.bindTooltip(
+                `<div>
+                     Mian Munshi Hospital Lahore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_2d9b521b333c1674ba73c8e554254d37.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2d9b521b333c1674ba73c8e554254d37.setIcon(icon_53f7636047c0e869d29fca1512a9578d);
+            
+    
+            (function (map) {
+                // Without any points, e.g. when the data on the map is empty,
+                // there is nothing to fit. fitBounds would throw an error and
+                // stop the script that draws the rest of the map.
+                if (!L.latLngBounds([[31.58777, 74.309097], [31.587321, 74.309209], [31.587259, 74.309216], [31.587228, 74.309205], [31.587204, 74.309163], [31.587166, 74.309013], [31.587097, 74.30903], [31.586991, 74.309338], [31.586876, 74.309679], [31.58675, 74.310051], [31.586717, 74.310395], [31.586712, 74.310444], [31.586695, 74.310623], [31.58664, 74.311208], [31.586614, 74.311493], [31.586591, 74.311741], [31.586562, 74.312057], [31.58654, 74.312303], [31.586435, 74.312994], [31.586411, 74.31313], [31.586359, 74.313432], [31.586282, 74.313873], [31.586246, 74.314079], [31.586117, 74.314851], [31.586023, 74.31543], [31.586018, 74.315471], [31.585957, 74.316053], [31.585944, 74.316212], [31.585925, 74.31659], [31.586946, 74.316963], [31.587073, 74.317012], [31.587267, 74.317087], [31.58745, 74.317158], [31.587958, 74.317353], [31.588733, 74.317677], [31.588854, 74.317723], [31.589058, 74.317761], [31.5892, 74.317758], [31.589365, 74.317655], [31.589531, 74.317553], [31.589763, 74.317393], [31.589925, 74.317256], [31.590046, 74.317153], [31.590246, 74.316929], [31.590451, 74.31672], [31.590477, 74.316561], [31.59058, 74.316354], [31.590618, 74.316281], [31.590821, 74.315816], [31.59086, 74.315682], [31.590878, 74.315485], [31.590872, 74.31498], [31.590848, 74.314411], [31.590844, 74.313832], [31.590825, 74.31298], [31.590805, 74.312761], [31.590739, 74.312619], [31.590521, 74.312346], [31.590472, 74.312289], [31.59047, 74.312064], [31.59047, 74.311993], [31.590481, 74.31187], [31.590473, 74.311817], [31.590443, 74.311751], [31.590388, 74.311677], [31.590338, 74.31162], [31.590304, 74.311583], [31.590252, 74.311521], [31.590206, 74.311455], [31.589999, 74.311013], [31.589909, 74.310775], [31.589836, 74.310582], [31.589753, 74.310203], [31.589743, 74.309742], [31.589734, 74.309624], [31.589709, 74.309509], [31.589668, 74.309381], [31.589582, 74.309211], [31.589535, 74.309124], [31.589523, 74.309095], [31.589506, 74.309018], [31.589503, 74.308842], [31.589524, 74.308692], [31.58955, 74.308625], [31.58958, 74.308576], [31.58963, 74.308545], [31.589685, 74.308532], [31.589808, 74.308548], [31.589888, 74.308564], [31.589945, 74.308561], [31.590001, 74.308558], [31.590058, 74.308538], [31.590104, 74.30849], [31.590138, 74.308422], [31.590147, 74.308346], [31.590142, 74.308257], [31.590127, 74.308129], [31.590125, 74.308017], [31.590132, 74.307903], [31.590161, 74.307825], [31.590206, 74.307782], [31.590294, 74.307726], [31.590373, 74.307687], [31.590523, 74.307651], [31.590638, 74.307604], [31.590709, 74.30754], [31.590792, 74.307415], [31.590879, 74.307202], [31.590973, 74.307054], [31.591008, 74.307], [31.591119, 74.306958], [31.591251, 74.306938], [31.591385, 74.306949], [31.591492, 74.307021], [31.591838, 74.30738], [31.592643, 74.308269], [31.59268, 74.308304], [31.593082, 74.308812], [31.593154, 74.308917], [31.5618699, 74.3021605], [31.5963249, 74.3003191], [31.5875447, 74.3058519], [31.5978128, 74.3105061], [31.5807937, 74.2997071], [31.5855462, 74.3378224], [31.5854742, 74.3361973], [31.5869836, 74.3370342], [31.5845909, 74.3269866], [31.5710909, 74.2981105], [31.5619056, 74.3028718], [31.566729, 74.2909238], [31.589899, 74.3287333], [31.5788726, 74.3140407], [31.5711365, 74.3153924], [31.5883484, 74.3077017], [31.5866783, 74.3081557], [31.5737936, 74.3154919], [31.5845723, 74.3272312], [31.5780358, 74.3018245], [31.5807071, 74.2997576], [31.5846139, 74.3136377], [31.5738554, 74.3296375], [31.5763466, 74.2876514]]).isValid()) {
+                    return;
+                }
+                function fit() {
+                    map.fitBounds(
+                        [[31.58777, 74.309097], [31.587321, 74.309209], [31.587259, 74.309216], [31.587228, 74.309205], [31.587204, 74.309163], [31.587166, 74.309013], [31.587097, 74.30903], [31.586991, 74.309338], [31.586876, 74.309679], [31.58675, 74.310051], [31.586717, 74.310395], [31.586712, 74.310444], [31.586695, 74.310623], [31.58664, 74.311208], [31.586614, 74.311493], [31.586591, 74.311741], [31.586562, 74.312057], [31.58654, 74.312303], [31.586435, 74.312994], [31.586411, 74.31313], [31.586359, 74.313432], [31.586282, 74.313873], [31.586246, 74.314079], [31.586117, 74.314851], [31.586023, 74.31543], [31.586018, 74.315471], [31.585957, 74.316053], [31.585944, 74.316212], [31.585925, 74.31659], [31.586946, 74.316963], [31.587073, 74.317012], [31.587267, 74.317087], [31.58745, 74.317158], [31.587958, 74.317353], [31.588733, 74.317677], [31.588854, 74.317723], [31.589058, 74.317761], [31.5892, 74.317758], [31.589365, 74.317655], [31.589531, 74.317553], [31.589763, 74.317393], [31.589925, 74.317256], [31.590046, 74.317153], [31.590246, 74.316929], [31.590451, 74.31672], [31.590477, 74.316561], [31.59058, 74.316354], [31.590618, 74.316281], [31.590821, 74.315816], [31.59086, 74.315682], [31.590878, 74.315485], [31.590872, 74.31498], [31.590848, 74.314411], [31.590844, 74.313832], [31.590825, 74.31298], [31.590805, 74.312761], [31.590739, 74.312619], [31.590521, 74.312346], [31.590472, 74.312289], [31.59047, 74.312064], [31.59047, 74.311993], [31.590481, 74.31187], [31.590473, 74.311817], [31.590443, 74.311751], [31.590388, 74.311677], [31.590338, 74.31162], [31.590304, 74.311583], [31.590252, 74.311521], [31.590206, 74.311455], [31.589999, 74.311013], [31.589909, 74.310775], [31.589836, 74.310582], [31.589753, 74.310203], [31.589743, 74.309742], [31.589734, 74.309624], [31.589709, 74.309509], [31.589668, 74.309381], [31.589582, 74.309211], [31.589535, 74.309124], [31.589523, 74.309095], [31.589506, 74.309018], [31.589503, 74.308842], [31.589524, 74.308692], [31.58955, 74.308625], [31.58958, 74.308576], [31.58963, 74.308545], [31.589685, 74.308532], [31.589808, 74.308548], [31.589888, 74.308564], [31.589945, 74.308561], [31.590001, 74.308558], [31.590058, 74.308538], [31.590104, 74.30849], [31.590138, 74.308422], [31.590147, 74.308346], [31.590142, 74.308257], [31.590127, 74.308129], [31.590125, 74.308017], [31.590132, 74.307903], [31.590161, 74.307825], [31.590206, 74.307782], [31.590294, 74.307726], [31.590373, 74.307687], [31.590523, 74.307651], [31.590638, 74.307604], [31.590709, 74.30754], [31.590792, 74.307415], [31.590879, 74.307202], [31.590973, 74.307054], [31.591008, 74.307], [31.591119, 74.306958], [31.591251, 74.306938], [31.591385, 74.306949], [31.591492, 74.307021], [31.591838, 74.30738], [31.592643, 74.308269], [31.59268, 74.308304], [31.593082, 74.308812], [31.593154, 74.308917], [31.5618699, 74.3021605], [31.5963249, 74.3003191], [31.5875447, 74.3058519], [31.5978128, 74.3105061], [31.5807937, 74.2997071], [31.5855462, 74.3378224], [31.5854742, 74.3361973], [31.5869836, 74.3370342], [31.5845909, 74.3269866], [31.5710909, 74.2981105], [31.5619056, 74.3028718], [31.566729, 74.2909238], [31.589899, 74.3287333], [31.5788726, 74.3140407], [31.5711365, 74.3153924], [31.5883484, 74.3077017], [31.5866783, 74.3081557], [31.5737936, 74.3154919], [31.5845723, 74.3272312], [31.5780358, 74.3018245], [31.5807071, 74.2997576], [31.5846139, 74.3136377], [31.5738554, 74.3296375], [31.5763466, 74.2876514]],
+                        {}
+                    );
+                }
+                fit();
+                // A map that is hidden while it loads, like a notebook cell
+                // outside the viewport or an inactive tab, has no size yet,
+                // so fitBounds zooms all the way out. Fit again once the map
+                // gets a size.
+                var container = map.getContainer();
+                if (
+                    !(container.clientWidth && container.clientHeight)
+                    && typeof ResizeObserver !== "undefined"
+                ) {
+                    var observer = new ResizeObserver(function () {
+                        if (container.clientWidth && container.clientHeight) {
+                            observer.disconnect();
+                            map.invalidateSize();
+                            fit();
+                        }
+                    });
+                    observer.observe(container);
+                }
+            })(map_2c4e3b6bad97a0fa13d6979844b71e19);
+        
+</script>
+</html>
